@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f5f3f8">
+<title>Mazzapp Prototype</title>
+<style>
+:root{--bg:#f5f3f8;--ink:#24212a;--muted:#85808d;--line:#e8e3ec;--accent:#8065bd;--bubble:#eee8f7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#e9e6ed;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.phone{width:100%;max-width:440px;min-height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 30px #00000018}
+.screen{display:none;flex:1;min-height:100dvh;flex-direction:column}.screen.active{display:flex}
+.top{height:76px;display:flex;align-items:center;gap:12px;padding:14px 17px;border-bottom:1px solid var(--line);background:var(--bg)}
+.avatar{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:#e4ddef;color:#5b477d;font-size:19px;font-weight:700;flex:none;border:1px solid #d6cce3}
+.search{height:43px;border:1.5px solid #d8d1df;background:#fff;border-radius:24px;display:flex;align-items:center;padding:0 14px;gap:8px;flex:1;color:#a19ba8}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:16px;color:var(--ink)}
+.contact-list{padding:12px 13px;flex:1}
+.contact{display:flex;align-items:center;gap:13px;padding:13px 6px;min-height:78px;border-bottom:1px solid #ece8f0;cursor:pointer}
+.contact:active{background:#eeeaf3}.contact .name{font-size:18px;font-weight:500}.preview{font-size:12px;color:var(--muted);margin-top:5px}
+.bottom{height:78px;margin:0 14px 13px;padding:8px 15px;border:1.5px solid #d9d2e0;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:space-around;gap:12px}
+.nav{border:0;background:transparent;color:#625b6b;font-size:25px;min-width:38px;height:48px;border-radius:15px;cursor:pointer}
+.nav.selected{color:var(--accent);background:#f0ebf7}
+.chat-top{height:76px;display:flex;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.back{border:0;background:transparent;font-size:25px;padding:5px;color:#625b6b;cursor:pointer}
+.person{font-size:18px;font-weight:600}.status{font-size:11px;color:var(--muted);margin-top:4px}
+.messages{flex:1;padding:20px 15px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.day{text-align:center;color:#aaa3ae;font-size:11px;margin:4px 0}
+.msg{max-width:78%;padding:12px 15px;border-radius:20px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.incoming{align-self:flex-start;background:#fff;border:1px solid #e9e4ed;border-bottom-left-radius:6px}
+.outgoing{align-self:flex-end;background:var(--bubble);border:1px solid #e1d7ee;border-bottom-right-radius:6px}
+.read{font-size:10px;color:#92899c;text-align:right;margin-top:4px}
+.composer{display:flex;align-items:center;gap:8px;padding:10px 12px 17px;background:var(--bg)}
+.circle{width:42px;height:42px;border-radius:50%;border:1px solid #d8d1df;background:#fff;font-size:23px;color:#655b70;cursor:pointer;flex:none}
+.typebox{height:45px;border:1.5px solid #d8d1df;border-radius:25px;background:#fff;display:flex;align-items:center;padding:0 14px;flex:1}
+.typebox input{border:0;outline:0;width:100%;font-size:15px;background:transparent}
+.send{background:#e6def1;color:#5f4a80}
+.media-card{width:190px;height:150px;border:1px solid #ddd5e6;border-radius:18px;background:#f4f0f7;display:grid;place-items:center;color:#7b6b8e;font-size:14px;align-self:flex-start}
+.doodle{font-size:46px;line-height:1}
+.voice{display:flex;align-items:center;gap:9px;min-width:170px}
+.bars{letter-spacing:2px;font-size:15px;color:#8b7da0}
+.small-note{font-size:10px;color:#9b93a2}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#292431;color:#fff;padding:10px 15px;border-radius:20px;font-size:13px;display:none}
+@media(min-width:600px){body{padding:20px 0}.phone{min-height:calc(100dvh - 40px);border-radius:28px}.screen{min-height:calc(100dvh - 40px)}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <section class="screen active" id="home">
+    <header class="top">
+      <div class="avatar">•••</div>
+      <label class="search"><span>⌕</span><input id="search" placeholder="Search" autocomplete="off"></label>
+    </header>
+    <main class="contact-list" id="contacts">
+      <div class="contact" data-name="Ozil" onclick="openChat('Ozil')"><div class="avatar">Z</div><div><div class="name">Ozil (:/)</div><div class="preview"> </div></div></div>
+      <div class="contact" data-name="Adam" onclick="openChat('Adam')"><div class="avatar">A</div><div><div class="name">Adam</div><div class="preview"> </div></div></div>
+      <div class="contact" data-name="Mizumang" onclick="openChat('Mizumang')"><div class="avatar">☺</div><div><div class="name">mizumang ♟</div><div class="preview"> </div></div></div>
+      <div class="contact" data-name="Ahmed" onclick="openChat('Ahmed')"><div class="avatar">A</div><div><div class="name">Ahmed</div><div class="preview"> </div></div></div>
+    </main>
+    <nav class="bottom">
+      <button class="nav selected" aria-label="Chats" onclick="showToast('Chats')">▢</button>
+      <button class="nav" aria-label="Updates" onclick="showToast('Updates')">▤</button>
+      <button class="nav" aria-label="Discover" onclick="showToast('Discover')">◖</button>
+      <button class="nav" aria-label="Settings" onclick="showToast('Settings')">⚙</button>
+    </nav>
+  </section>
+
+  <section class="screen" id="chat">
+    <header class="chat-top">
+      <button class="back" onclick="goHome()" aria-label="Back">‹</button>
+      <div class="avatar" id="chatAvatar">A</div>
+      <div style="flex:1"><div class="person" id="chatName">Adam</div><div class="status"> </div></div>
+      <button class="nav" onclick="showToast('Voice call preview')">☎</button>
+      <button class="nav" onclick="showToast('Video call preview')">▣</button>
+    </header>
+    <main class="messages" id="messages">
+      <div class="day"> </div>
+      <div class="msg incoming"> </div>
+      <div class="msg outgoing">YEOM</div>
+    </main>
+    <footer class="composer">
+      <button class="circle" onclick="showToast('Attachments preview')">＋</button>
+      <div class="typebox"><input id="messageInput" placeholder="Type..." onkeydown="if(event.key==='Enter')sendMessage()"></div>
+      <button class="circle send" onclick="sendMessage()" aria-label="Send">➤</button>
+    </footer>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const people={
+ Adam:{initial:'A',messages:[{text:'Hey! How are you?',from:'incoming'},{text:'YEOM',from:'outgoing'}]},
+ Ozil:{initial:'Z',messages:[{text:'',from:'incoming',voice:true},{text:'',from:'incoming',picture:true},{text:'mango',from:'incoming',read:true},{text:'Yellosa',from:'outgoing'}]},
+ Mizumang:{initial:'☺',messages:[{text:'Hi!',from:'incoming'},{text:'Hello!',from:'outgoing'}]},
+ Ahmed:{initial:'A',messages:[{text:'Hey',from:'incoming'},{text:'Hello!',from:'outgoing'}]}
+};
+let current='Adam';
+function openChat(name){
+ current=name;document.getElementById('home').classList.remove('active');document.getElementById('chat').classList.add('active');
+ document.getElementById('chatName').textContent=name;document.getElementById('chatAvatar').textContent=people[name]?.initial||name[0];
+ renderMessages();
+}
+function goHome(){document.getElementById('chat').classList.remove('active');document.getElementById('home').classList.add('active')}
+function renderMessages(){
+ const area=document.getElementById('messages');area.innerHTML='<div class="day"></div>';
+ (people[current]?.messages||[]).forEach(m=>{
+  const el=document.createElement('div');el.className='msg '+m.from;
+  if(m.voice)el.innerHTML='<div class="voice"><span>▶</span><span class="bars">▏▎▍▌▋▊▉▊▌</span></div><div class="small-note">voice message</div>';
+  else if(m.picture)el.innerHTML='<div class="doodle">☺<br>╱│╲</div><div class="small-note">image</div>';
+  else el.textContent=m.text;
+  if(m.read){const r=document.createElement('div');r.className='read';r.textContent='✓✓ Read';el.appendChild(r)}
+  area.appendChild(el);
+ });
+ area.scrollTop=area.scrollHeight;
+}
+function sendMessage(){
+ const input=document.getElementById('messageInput');const value=input.value.trim();if(!value)return;
+ people[current].messages.push({text:value,from:'outgoing'});input.value='';renderMessages();
+}
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('.contact').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'flex':'none');
+});
+let toastTimer;
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',1400)}
+</script>
+</body>
+</html>
